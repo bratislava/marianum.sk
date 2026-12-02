@@ -60,7 +60,7 @@ const searchIndexSettings = {
   ],
   sortableAttributes: [
     // Article
-    'article.publishedAtTimestamp',
+    'article.createdAtTimestamp',
     // Cemetery
     'cemetery.title',
     // Asset
@@ -106,7 +106,7 @@ const config = {
         // use (number) filters.
         // `createdAt`, as in Strapi 5 `publishedAt` changes on every publish. Strapi introduced an attribute firstPublishedAt,
         // but right now it is still experimental. (https://docs.strapi.io/cms/features/draft-and-publish)
-        publishedAtTimestamp: entry.createdAt ? new Date(entry.createdAt).getTime() : undefined,
+        createdAtTimestamp: entry.createdAt ? new Date(entry.createdAt).getTime() : undefined,
       }),
   },
   bundle: {

@@ -67,7 +67,7 @@ export const meiliArticlesFetcher = async ({ filters, type, locale }: ArticlesQu
       filter: ['type = "article"', sectionFilter, locale ? `locale = ${locale}` : null].filter(
         isDefined,
       ),
-      sort: ['article.publishedAtTimestamp:desc'],
+      sort: ['article.createdAtTimestamp:desc'],
     })
     .then(unwrapFromSearchIndex('article'))
 }
