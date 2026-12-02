@@ -15,25 +15,25 @@ import {
 
 // Meilisearch doesn't nest entities in `data.attributes`, therefore in order to use Strapi types we need to `Omit` those
 // attributes that are nested and replace them with their direct representations.
+//
+// Single relations in Meilisearch documents are `null` when empty (JSON has no `undefined`): none of them are required
+// in Strapi
 
 export type ArticleMeili = Omit<
   Article,
   '__typename' | 'newsCategory' | 'pressCategory' | 'jobsCategory' | 'coverMedia'
 > & {
   id: string
-  newsCategory?: Omit<ArticleNewsCategory, '__typename' | 'articles'>
-  pressCategory?: Omit<ArticlePressCategory, '__typename' | 'articles'>
-  jobsCategory?: Omit<ArticleJobsCategory, '__typename' | 'articles'>
-  coverMedia?: UploadFile
+  newsCategory: Omit<ArticleNewsCategory, '__typename' | 'articles'> | null
+  pressCategory: Omit<ArticlePressCategory, '__typename' | 'articles'> | null
+  jobsCategory: Omit<ArticleJobsCategory, '__typename' | 'articles'> | null
+  coverMedia: UploadFile | null
 }
 
 export type CemeteryMeili = Omit<Cemetery, '__typename' | 'localizations'> & {
   id: string
   localizations: CemeteryMeili[]
 }
-
-// Relations in Meilisearch documents can be null: the related entry may be missing or deleted (e.g. a file removed from
-// the media library), and Meilisearch keeps whatever was indexed.
 
 export type CeremonyMeili = Omit<Ceremony, '__typename' | 'cemetery'> & {
   id: string
