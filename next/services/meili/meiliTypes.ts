@@ -15,16 +15,19 @@ import {
 
 // Meilisearch doesn't nest entities in `data.attributes`, therefore in order to use Strapi types we need to `Omit` those
 // attributes that are nested and replace them with their direct representations.
+//
+// Single relations in Meilisearch documents are `null` when empty (JSON has no `undefined`): none of them are required
+// in Strapi
 
 export type ArticleMeili = Omit<
   Article,
   '__typename' | 'newsCategory' | 'pressCategory' | 'jobsCategory' | 'coverMedia'
 > & {
   id: string
-  newsCategory?: Omit<ArticleNewsCategory, '__typename' | 'articles'>
-  pressCategory?: Omit<ArticlePressCategory, '__typename' | 'articles'>
-  jobsCategory?: Omit<ArticleJobsCategory, '__typename' | 'articles'>
-  coverMedia?: UploadFile
+  newsCategory: Omit<ArticleNewsCategory, '__typename' | 'articles'> | null
+  pressCategory: Omit<ArticlePressCategory, '__typename' | 'articles'> | null
+  jobsCategory: Omit<ArticleJobsCategory, '__typename' | 'articles'> | null
+  coverMedia: UploadFile | null
 }
 
 export type CemeteryMeili = Omit<Cemetery, '__typename' | 'localizations'> & {
@@ -34,20 +37,22 @@ export type CemeteryMeili = Omit<Cemetery, '__typename' | 'localizations'> & {
 
 export type CeremonyMeili = Omit<Ceremony, '__typename' | 'cemetery'> & {
   id: string
-  cemetery: CemeteryMeili
+  cemetery: CemeteryMeili | null
 }
 
 export type DebtorMeili = Omit<Debtor, '__typename' | 'cemetery'> & {
   id: string
-  cemetery: CemeteryMeili & {
-    localizations: CemeteryMeili[]
-  }
+  cemetery:
+    | (CemeteryMeili & {
+        localizations: CemeteryMeili[]
+      })
+    | null
 }
 
 export type AssetMeili = Omit<Asset, '__typename' | 'assetCategory' | 'file'> & {
   id: string
-  assetCategory: Omit<AssetCategory, '__typename' | 'assets'>
-  file: Omit<UploadFile, '__typename'>
+  assetCategory: Omit<AssetCategory, '__typename' | 'assets'> | null
+  file: Omit<UploadFile, '__typename'> | null
 }
 
 export type ManagedObjectMeili = Omit<ManagedObject, '__typename' | 'localizations'> & {
