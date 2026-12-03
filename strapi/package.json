@@ -22,7 +22,7 @@
     "@strapi/provider-email-mailgun": "5.48.1",
     "@strapi/provider-upload-aws-s3": "5.48.1",
     "@strapi/strapi": "5.48.1",
-    "moment": "2.30.1",
+    "moment": "2.31.0",
     "moment-timezone": "0.6.2",
     "patch-package": "8.0.1",
     "pg": "8.16.3",
