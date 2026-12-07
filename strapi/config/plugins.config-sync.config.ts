@@ -13,6 +13,8 @@ const configSyncConfig = {
     // This both files are changed by every click in meilisearch strapi admin panel, so it's impossible to sync them
     'core-store.plugin_meilisearch_meilisearch_indexed_content_types',
     'core-store.plugin_meilisearch_meilisearch_listened_content_types',
+    // Default super admin role is created by strapi on every new project, so we don't want to sync it
+    'admin-role.strapi-super-admin',
   ],
 }
 
